@@ -8,6 +8,7 @@ export interface MateEntry {
    * Leave empty (`''`) to render a clean typographic initials monogram placeholder.
    */
   image: string;
+  portraitScale?: number;
   homepage: string;
   initials?: string;
 }
@@ -33,7 +34,8 @@ export const matesData: MateEntry[] = [
     name: 'Runde Yang',
     relationship: 'Mentor & Friend',
     note: 'Someone who broadened my horizons, both in research and in life.',
-    image: './images/mates/runde-yang.webp',
+    image: './images/mates/runde-yang-portrait.png',
+    portraitScale: 0.94,
     homepage: 'https://sjtufreshman.pages.dev/',
     initials: 'RY',
   },

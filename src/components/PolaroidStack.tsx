@@ -675,7 +675,10 @@ export function PolaroidStack({
 
                 {/* Left ~38%: Archival Portrait Print Window */}
                 <div className="relative w-[38%] h-full p-2.5 sm:p-4 pr-1 sm:pr-2 shrink-0">
-                  <div className="relative w-full h-full rounded-[1.5px] overflow-hidden bg-[#222D33] shadow-[inset_0_0_0_1px_rgba(18,25,30,0.16)]">
+                  <div
+                    style={{ scale: mate.portraitScale }}
+                    className="relative w-full h-full rounded-[1.5px] overflow-hidden bg-[#222D33] shadow-[inset_0_0_0_1px_rgba(18,25,30,0.16)]"
+                  >
                     {mate.image ? (
                       <>
                         <img
