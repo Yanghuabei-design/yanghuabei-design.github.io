@@ -1,67 +1,67 @@
-export type JourneyCategory =
-  | 'Education'
-  | 'Research'
-  | 'Publication'
-  | 'Competition'
-  | 'Project';
-
 export interface JourneyMilestone {
   id: string;
-  year: string;
-  periodDetail?: string;
-  category: JourneyCategory;
+  date: `${number}-${number}-${number}`;
+  category: 'Education' | 'Research' | 'Publication' | 'Competition';
+  mark: 'sjtu' | 'prp' | 'slices' | 'relay' | 'lamp';
   title: string;
-  organization?: string;
   description: string;
-  isPlaceholder?: boolean;
+  figure?: { src: string; alt: string; arxiv: string };
 }
 
-/**
- * Academic & Research Journey Timeline
- *
- * Only confirmed facts are stated directly; unconfirmed dates, institutions,
- * and milestones use explicit placeholders for easy editing.
- */
 export const journeyData: JourneyMilestone[] = [
   {
-    id: 'journey-publications',
-    year: '2026',
-    periodDetail: 'Oct — Dec 2026',
-    category: 'Publication',
-    title: 'arXiv Preprints on Collaborative Reasoning & Agentic Planning',
-    organization: 'arXiv:2610.12927 · arXiv:2612.07127',
+    id: 'journey-undergrad',
+    date: '2025-09-15',
+    category: 'Education',
+    mark: 'sjtu',
+    title: 'School of Artificial Intelligence, Shanghai Jiao Tong University',
     description:
-      'Released two research preprints: Collaborative Learning and Reasoning over Model Slices and LAMP: Learning Agentic Multidimensional Planning for Image Editing.',
+      'I joined SAI at SJTU to study artificial intelligence in the Pilot Class for Top-Notch Talents (B.Eng., Class of 2029).',
+  },
+  {
+    id: 'journey-prp',
+    date: '2026-03-02',
+    category: 'Research',
+    mark: 'prp',
+    title: 'Research and Development of Large Model-Driven Multi-Agent Platform',
+    description:
+      'I began exploring multi-agent collaboration, language model reasoning, and reinforcement learning in 2025. Joining this PRP project brought me to Prof. Chen Qian, who has guided my research ever since.',
+  },
+  {
+    id: 'journey-slices',
+    date: '2026-10-09',
+    category: 'Publication',
+    mark: 'slices',
+    title: 'Collaborative Learning and Reasoning over Model Slices',
+    description:
+      'We shared our results on how smaller models can work together through model slicing.',
+    figure: {
+      src: './images/publications/collaborative-learning-framework.webp',
+      alt: 'Model slicing and pyramid supervision for collaborative reasoning',
+      arxiv: '2610.12927',
+    },
   },
   {
     id: 'journey-relay-champion',
-    year: '2026',
-    periodDetail: 'November 2026',
+    date: '2026-11-22',
     category: 'Competition',
-    title:
-      'National Champion Award (擂主) — China Youth Science & Technology Innovation Competition (“揭榜挂帅”)',
-    organization: 'Project RELAY · Shanghai Jiao Tong University',
+    mark: 'relay',
+    title: 'RELAY · National Champion (擂主)',
     description:
-      'Awarded National Champion (擂主) for RELAY, a heterogeneous multi-agent architecture for long-horizon collaboration and cross-device control, advised by Prof. Chen Qian.',
+      'Our team won the national championship at the China Youth Science and Technology Innovation Competition (“揭榜挂帅”) with RELAY, a multi-agent system for cross-device collaboration advised by Prof. Chen Qian.',
   },
   {
-    id: 'journey-research-entry',
-    year: '2025',
-    periodDetail: '2025 — Present',
-    category: 'Research',
-    title: 'Undergraduate AI Research',
-    organization: 'School of Artificial Intelligence, Shanghai Jiao Tong University',
+    id: 'journey-lamp',
+    date: '2026-12-04',
+    category: 'Publication',
+    mark: 'lamp',
+    title: 'LAMP: Learning Agentic Multidimensional Planning for Image Editing',
     description:
-      'Conducting research on Multi-Agent Systems, Collaborative LLM Reasoning, and RL Post-Training, with broader exploration toward Collective & Emergent Intelligence.',
-  },
-  {
-    id: 'journey-undergrad',
-    year: '2025',
-    periodDetail: 'Sept 2025 — 2029 (Expected)',
-    category: 'Education',
-    title: 'B.Eng. in Artificial Intelligence · Pilot Class for Top-Notch Talents',
-    organization: 'School of Artificial Intelligence, Shanghai Jiao Tong University',
-    description:
-      'Enrolled in the Pilot Class for Top-Notch Talents (Zhiyuan Honors Program), focusing on foundational theories and underlying technologies of artificial intelligence.',
+      'We released LAMP, a planning framework for iterative image editing.',
+    figure: {
+      src: './images/publications/lamp-framework.webp',
+      alt: 'LAMP planning and verification loop for iterative image editing',
+      arxiv: '2612.07127',
+    },
   },
 ];

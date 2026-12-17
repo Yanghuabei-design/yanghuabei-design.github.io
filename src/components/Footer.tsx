@@ -43,15 +43,17 @@ export function Footer() {
             <span>{profileData.links.emailAddress}</span>
           </a>
 
-          <a
-            href={profileData.links.cvPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="editorial-link text-[#9DB8C0] hover:text-[#E5E8E6]"
-          >
-            <span>CV</span>
-            <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.4]" />
-          </a>
+          {profileData.links.cvPath && (
+            <a
+              href={profileData.links.cvPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link text-[#9DB8C0] hover:text-[#E5E8E6]"
+            >
+              <span>CV</span>
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.4]" />
+            </a>
+          )}
         </div>
       </div>
     </footer>

@@ -1,0 +1,131 @@
+.journey-row {
+  --axis: 50%;
+  --reach: 100px;
+  position: relative;
+  color: #dce8ea;
+  font-weight: 300;
+}
+.journey-root {
+  position: absolute;
+  left: var(--axis);
+  inset-block: 0;
+  width: 200px;
+  margin-left: -100px;
+  pointer-events: none;
+}
+.journey-row:nth-child(odd) .journey-root { transform: scaleX(-1); }
+.journey-root svg { width: 200px; height: 184px; overflow: visible; }
+.journey-root path { vector-effect: non-scaling-stroke; }
+.journey-row:not(:last-child) .journey-root::after {
+  content: '';
+  position: absolute;
+  top: 183px;
+  bottom: -1px;
+  left: 99.25px;
+  width: 1.5px;
+  background: currentColor;
+  transform-origin: top;
+  transition: transform .48s ease-in .66s;
+}
+.journey-root .trace {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset .75s linear;
+}
+.journey-root .trunk { stroke-width: 1.5; }
+.journey-root .branch { transition: stroke-dashoffset .38s ease-out .15s; }
+.journey-root .filament {
+  stroke: #9db8c0;
+  opacity: .52;
+  transition: stroke-dashoffset .65s ease-out .28s;
+}
+.journey-root circle {
+  fill: #10171c;
+  transition: opacity .25s .42s, filter .35s;
+}
+.journey-root .via { stroke: #91a9b1; }
+.journey-root .pad {
+  fill: #f4fcff;
+  stroke: #9db8c0;
+  filter: drop-shadow(0 0 4px #98dcff99);
+}
+.journey-row article {
+  width: calc(50% - var(--reach) - 12px);
+  margin-left: auto;
+  padding-block: 39px 18px;
+  transition: opacity .62s .34s, transform .72s cubic-bezier(.22,1,.36,1) .34s;
+}
+.journey-row header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+}
+.journey-mark { width: 42px; height: 42px; object-fit: contain; }
+.journey-mark.relay { width: 78px; height: 54px; margin-inline: -15px; clip-path: circle(23px); filter: grayscale(1) brightness(1.45); }
+.journey-row time {
+  font: 300 clamp(20px, 2vw, 26px)/1.2 var(--font-display);
+  letter-spacing: .06em;
+}
+.journey-category {
+  margin-block: 18px 7px;
+  font: 400 10.5px/1.5 var(--font-display);
+  letter-spacing: .22em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.journey-row h3 {
+  font: 400 clamp(18px, 1.48vw, 21px)/1.35 var(--font-display);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.journey-row p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .journey-row:nth-child(odd) article { margin-left: 0; text-align: right; }
+  .journey-row:nth-child(odd) header { flex-direction: row-reverse; }
+}
+@media (max-width: 767px) {
+  .journey-row { --axis: 15px; --reach: 36px; }
+  .journey-row .journey-root,
+  .journey-row:nth-child(odd) .journey-root { transform: scaleX(.36); }
+  .journey-row:not(:last-child) .journey-root::after { left: 98px; width: 4px; }
+  .journey-root circle { transform-box: fill-box; transform-origin: center; transform: scaleX(2); }
+  .journey-row article { width: calc(100% - var(--axis) - var(--reach) - 8px); }
+  .journey-row header { gap: 10px; }
+  .journey-mark { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-row[data-grown="false"] .trace { stroke-dashoffset: 1; }
+  .journey-row[data-grown="false"] .journey-root::after { transform: scaleY(0); }
+  .journey-row[data-grown="false"] circle,
+  .journey-row[data-grown="false"] article { opacity: 0; }
+  .journey-row[data-grown="false"] article { transform: translateY(12px); }
+  .journey-row[data-grown="true"] .pad { animation: journey-pulse .85s .5s both; }
+}
+.journey-row[data-grown="true"] .pad:first-of-type { animation-delay: .13s; }
+.journey-row:last-child .pad:last-child { animation-delay: .72s; }
+@keyframes journey-pulse {
+  0% { opacity: 0; }
+  35% { opacity: 1; filter: drop-shadow(0 0 9px #a6e7ff); }
+  100% { opacity: 1; }
+}
+
+.journey-figure {
+  margin-top: 18px;
+  color: var(--accent);
+  font: 400 12px/1.6 var(--font-display);
+  letter-spacing: .05em;
+}
+.journey-figure > a { display: block; cursor: zoom-in; }
+.journey-figure img {
+  width: 100%;
+  opacity: .78;
+  transition: opacity .35s;
+}
+.journey-figure > a:is(:hover, :focus-visible) img { opacity: 1; }
+.journey-figure figcaption { margin-top: 9px; }

@@ -11,7 +11,7 @@ export interface SocialLinks {
   googleScholar: string;
   email: string;
   emailAddress: string;
-  cvPath: string;
+  cvPath?: string;
 }
 
 export interface InstitutionLink {
@@ -96,7 +96,7 @@ export const profileData: ProfileData = {
     googleScholar: 'https://scholar.google.com/citations?user=OyDQJggAAAAJ',
     email: 'mailto:yiyanghuabei@outlook.com',
     emailAddress: 'yiyanghuabei@outlook.com',
-    cvPath: './documents/Zhuohan_Bao_CV.pdf',
+    // Set cvPath once the official CV is available.
   },
   closingQuote: 'Curiosity drives discovery.',
   researchSubtitle:

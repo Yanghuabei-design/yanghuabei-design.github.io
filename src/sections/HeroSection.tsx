@@ -253,15 +253,17 @@ export function HeroSection() {
                 <span>Email</span>
               </a>
 
-              <a
-                href={profileData.links.cvPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link text-xs tracking-[0.16em] uppercase text-[#9DB8C0] hover:text-[#E5E8E6]"
-              >
-                <FileText className="w-3.5 h-3.5 stroke-[1.4]" />
-                <span>Download CV</span>
-              </a>
+              {profileData.links.cvPath && (
+                <a
+                  href={profileData.links.cvPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link text-xs tracking-[0.16em] uppercase text-[#9DB8C0] hover:text-[#E5E8E6]"
+                >
+                  <FileText className="w-3.5 h-3.5 stroke-[1.4]" />
+                  <span>Download CV</span>
+                </a>
+              )}
             </motion.div>
           </div>
         </div>

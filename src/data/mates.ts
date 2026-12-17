@@ -42,9 +42,7 @@ export const matesData: MateEntry[] = [
     name: 'Qiran Zhang',
     relationship: 'Research collaborator & Friend',
     note: 'A wonderful collaborator with an open mind and a refreshingly free spirit.',
-    // No personal portrait photo is publicly displayed on https://positionprivacy.github.io/.
-    // Drop a portrait at `public/images/mates/qiran-zhang.webp` and set `'./images/mates/qiran-zhang.webp'` when available.
-    image: '',
+    image: './images/mates/qiran-zhang.jpg',
     homepage: 'https://positionprivacy.github.io/',
     initials: 'QZ',
   },
