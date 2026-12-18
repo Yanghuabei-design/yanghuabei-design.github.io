@@ -1,44 +1,10 @@
+import { PaperFigure } from '../components/PaperFigure';
 import { useRef } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { JourneyMark } from '../components/JourneyMark';
 import { SectionHeader } from '../components/SectionHeader';
 import { journeyData, type JourneyMilestone } from '../data/journey';
 import '../styles/journey.css';
-
-const symbols = {
-  prp: (
-    <>
-      <path d="M24 3 43 14v20L24 45 5 34V14Z M24 10v14M11 31l13-7 13 7" />
-      <path d="m24 17 6 3.5v7L24 31l-6-3.5v-7Z" fill="currentColor" />
-      <circle cx="24" cy="9" r="3" /><circle cx="11" cy="31" r="3" /><circle cx="37" cy="31" r="3" />
-    </>
-  ),
-  slices: (
-    <>
-      <path d="m24 5 20 10-20 10L4 15Z M4 24l20 10 20-10M4 33l20 10 20-10" />
-      <path d="m14 10 20 10M24 25v18" opacity=".65" />
-    </>
-  ),
-  lamp: (
-    <>
-      <path d="M27 6H6v36h36V21M6 34l12-13 9 10 5-5 10 11" />
-      <path d="M36 2q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11Z" fill="currentColor" />
-      <circle cx="15" cy="14" r="2" />
-    </>
-  ),
-};
-
-function EventMark({ mark }: Pick<JourneyMilestone, 'mark'>) {
-  if (mark === 'sjtu' || mark === 'relay') {
-    const src = mark === 'sjtu' ? 'logos/sjtu-emblem-white' : 'projects/relay-logo';
-    return <img className={'journey-mark ' + mark} src={'./images/' + src + '.svg'} alt="" />;
-  }
-  return (
-    <svg className="journey-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor"
-      strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      {symbols[mark]}
-    </svg>
-  );
-}
 
 function CircuitRoot({ index }: { index: number }) {
   // Every trace enters and exits at x=100 so mirrored segments meet across rows.
@@ -75,9 +41,9 @@ function Milestone({ item, index }: { item: JourneyMilestone; index: number }) {
   return (
     <li ref={row} className="journey-row" data-grown={visible || !!reduced}>
       <CircuitRoot index={index} />
-      <article>
+      <article className="group">
         <header>
-          <EventMark mark={item.mark} />
+          <JourneyMark mark={item.mark} />
           <time dateTime={item.date}>{item.date.replace(/-/g, ' . ')}</time>
         </header>
         <div className="journey-category">{item.category}</div>
@@ -85,10 +51,7 @@ function Milestone({ item, index }: { item: JourneyMilestone; index: number }) {
         <p>{item.description}</p>
         {item.figure && (
           <figure className="journey-figure">
-            <a href={item.figure.src} target="_blank" rel="noreferrer"
-              aria-label={'Open full-size figure: ' + item.figure.alt}>
-              <img loading="lazy" src={item.figure.src} alt={item.figure.alt} />
-            </a>
+            <PaperFigure src={item.figure.src} alt={item.figure.alt} />
             <figcaption>
               <a className="editorial-link" href={'https://arxiv.org/abs/' + item.figure.arxiv}
                 target="_blank" rel="noreferrer">

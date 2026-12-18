@@ -62,6 +62,15 @@
 }
 .journey-mark { width: 42px; height: 42px; object-fit: contain; }
 .journey-mark.relay { width: 78px; height: 54px; margin-inline: -15px; clip-path: circle(23px); filter: grayscale(1) brightness(1.45); }
+.journey-mark.research-symbol {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  transition: transform .45s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journey-row article:hover .research-symbol { transform: scale(1.08); }
+}
 .journey-row time {
   font: 300 clamp(20px, 2vw, 26px)/1.2 var(--font-display);
   letter-spacing: .06em;
@@ -98,6 +107,7 @@
   .journey-row article { width: calc(100% - var(--axis) - var(--reach) - 8px); }
   .journey-row header { gap: 10px; }
   .journey-mark { width: 34px; height: 34px; }
+  .journey-mark.research-symbol { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .journey-row[data-grown="false"] .trace { stroke-dashoffset: 1; }
@@ -121,11 +131,4 @@
   font: 400 12px/1.6 var(--font-display);
   letter-spacing: .05em;
 }
-.journey-figure > a { display: block; cursor: zoom-in; }
-.journey-figure img {
-  width: 100%;
-  opacity: .78;
-  transition: opacity .35s;
-}
-.journey-figure > a:is(:hover, :focus-visible) img { opacity: 1; }
 .journey-figure figcaption { margin-top: 9px; }
