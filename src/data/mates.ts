@@ -9,6 +9,7 @@ export interface MateEntry {
    */
   image: string;
   portraitScale?: number;
+  portraitCrop?: { zoom: number; origin: string };
   homepage: string;
   initials?: string;
 }
@@ -56,5 +57,15 @@ export const matesData: MateEntry[] = [
     image: './images/mates/zerui-zhao.webp',
     homepage: 'https://zzrxs.github.io/',
     initials: 'ZZ',
+  },
+  {
+    id: 'yixuan-zhou',
+    name: 'Yixuan Zhou',
+    relationship: 'Challenge Cup friend & PRP classmate',
+    note: 'I loved working with Yixuan for his quick wit and fresh ideas.',
+    image: './images/mates/yixuan-zhou.webp',
+    portraitCrop: { zoom: 2.4, origin: '57% 70%' },
+    homepage: 'https://yixuanzhou823-droid.github.io/',
+    initials: 'YZ',
   },
 ];

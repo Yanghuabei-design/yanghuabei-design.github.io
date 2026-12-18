@@ -683,6 +683,10 @@ export function PolaroidStack({
                       <>
                         <img
                           src={mate.image}
+                          style={mate.portraitCrop && {
+                            scale: mate.portraitCrop.zoom,
+                            transformOrigin: mate.portraitCrop.origin,
+                          }}
                           alt={mate.name}
                           draggable={false}
                           loading="lazy"
@@ -727,7 +731,7 @@ export function PolaroidStack({
                 <div className="relative z-10 w-[62%] h-full px-3.5 py-3 sm:px-6 sm:py-5 md:px-7 md:py-6 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-[9px] sm:text-[10.5px] tracking-[0.14em] uppercase text-[#56676E] truncate">
+                      <span className="font-display text-[9px] sm:text-[10.5px] tracking-[0.14em] uppercase text-[#56676E] text-balance">
                         {mate.relationship}
                       </span>
                       <span className="shrink-0 font-display text-[9px] sm:text-[10px] tracking-[0.18em] text-[#848C8E]">
